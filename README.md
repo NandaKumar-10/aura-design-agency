@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Aura Design Agency
 
-## Getting Started
+A modern, premium design agency website built with Next.js App Router and Tailwind CSS v4. It features a sleek glassmorphism design, fluid micro-animations, and full support for Light and Dark modes.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework:** [Next.js](https://nextjs.org/) (App Router, version 16.2.6)
+- **UI Library:** [React](https://reactjs.org/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (using the new `@theme` configuration and native CSS variables)
+- **Theming:** `next-themes` (for robust Light/Dark mode switching without hydration mismatch)
+- **Fonts:** Custom Google Fonts (Inter & Outfit) loaded via `next/font`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📦 Setup Instructions
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. **Clone or Download the Repository:**
+   Ensure you are in the project root directory (`design-agency`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Install Dependencies:**
+   Run the following command to install all required npm packages:
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. **Run the Development Server:**
+   Start the local development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
-To learn more about Next.js, take a look at the following resources:
+4. **Build for Production:**
+   To create an optimized production build:
+   ```bash
+   npm run build
+   npm start
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Additional Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Multi-Page Routing:** The application uses Next.js App Router for fast, client-side navigation between different sections (`/`, `/services`, `/portfolio`, `/contact`).
+- **Dynamic Light/Dark Mode:** A custom toggle switch in the navigation bar allows users to switch between a premium dark theme (`#050505`) and a clean slate light theme (`#f8fafc`). User preferences are saved locally.
+- **Glassmorphism Aesthetics:** Utilizes native CSS `color-mix` to create beautiful, translucent glass overlays that adapt perfectly to the current active theme.
+- **Interactive Micro-Animations:** Custom Tailwind keyframes (`animate-float`, `animate-slide-up`, `animate-fade-in`) are applied to Hero elements and Service cards for a highly engaging user experience.
+- **Client-Side Form Validation:** The Contact page features a simulated submission process with error handling and success state feedback.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 💡 Assumptions Made
+- The portfolio images (`fintechdash.png`, etc.) are placed in the `/public` directory to be served properly by the Next.js `<Image>` component.
+- The application does not require a backend for the contact form in its current iteration; it relies on simulated state transitions for demonstration purposes.
+- Network access for local development was specifically allowed by modifying `next.config.mjs` to include the local IP in `allowedDevOrigins`.
